@@ -354,6 +354,7 @@
   .cal-row.done .nm b{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
   .cal-row.done .amt{color:var(--sage)}
   .cal-row .badge{padding:3px 8px;font-size:10.5px;margin-top:1px}
+  .cal-row .lead{flex:0 0 22px;width:22px;margin-top:1px}
   .cal-form{display:flex;gap:6px;margin-top:10px;min-width:0}
   .cal-in{
     flex:1 1 auto;min-width:0;font:inherit;font-size:16px;color:var(--ink);
@@ -370,6 +371,10 @@
   .sub-form .cal-in{padding:8px 9px}
   .sub-form .addbtn{grid-column:1/-1;min-height:38px}
   .sub-form[hidden]{display:none}
+  @media (max-width:360px){
+    .cal-month em{display:none}
+    .cal-month{font-size:18px}
+  }
   /* ---------- footer ---------- */
   .foot{padding:4px 6px 0;color:var(--muted);font-size:11px;line-height:1.7;text-align:center}
   .foot a{color:inherit}
@@ -1679,11 +1684,10 @@
             renderCal();
           }));
         } else {
-          var sb = document.createElement("span");
-          sb.className = "badge " + tone;
-          sb.textContent = label;
-          sb.style.marginRight = "2px";
-          row.appendChild(sb);
+          var lead = document.createElement("span");
+          lead.className = "lead";
+          lead.setAttribute("aria-hidden", "true");
+          row.appendChild(lead);
         }
         var nm = document.createElement("div");
         nm.className = "nm";
@@ -1699,6 +1703,8 @@
         if (ev.user){
           row.appendChild(badge);
           row.appendChild(makeArmDel(ev.text, ev.key, renderCal));
+        } else {
+          row.appendChild(badge);
         }
         sec3.appendChild(row);
       });
