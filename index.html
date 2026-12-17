@@ -268,6 +268,108 @@
   }
   /* ---------- notes ---------- */
   .note-meta{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+  /* ---------- calendar ---------- */
+  .cal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px;flex-wrap:wrap}
+  .cal-title{display:flex;align-items:center;gap:8px;min-width:0}
+  .cal-title .mark{width:5px;height:16px;border-radius:3px;background:var(--red);flex:0 0 5px}
+  .cal-month{font-family:var(--title);font-size:20px;line-height:1.2;letter-spacing:-.01em}
+  .cal-month em{font-style:normal;font-size:11.5px;font-family:var(--body);font-weight:600;color:var(--muted);margin-left:5px;letter-spacing:0}
+  .cal-nav{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+  .navbtn{
+    appearance:none;-webkit-appearance:none;padding:0;cursor:pointer;flex:0 0 auto;
+    width:30px;height:30px;border-radius:10px;border:1px solid var(--line);
+    background:var(--paper-2);color:var(--ink-soft);font:inherit;font-size:14px;font-weight:700;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .navbtn.wide{width:auto;padding:0 10px;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+  .navbtn:active{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+  .cal-sum{
+    margin:11px 0 13px;padding:10px 12px;border-radius:13px;
+    background:linear-gradient(180deg,var(--paper-2),var(--paper));
+    border:1px dashed var(--line);
+  }
+  .sum-row{display:flex;align-items:baseline;gap:7px;min-width:0}
+  .sum-row + .sum-row{margin-top:5px;padding-top:5px;border-top:1px dotted var(--line)}
+  .sum-row .k{font-size:11.5px;color:var(--muted);font-weight:600;flex:0 0 auto}
+  .sum-row .k em{font-style:normal;font-size:10.5px;opacity:.8;margin-left:3px}
+  .sum-row .v{font-family:var(--title);font-size:16.5px;color:var(--red);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+  .sum-row.gold .v{color:var(--gold)}
+  .sum-row .p{margin-left:auto;font-size:11px;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sum-total{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted)}
+  .sum-total b{font-family:var(--title);font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+  .cal-wd{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:0 0 6px;letter-spacing:.02em}
+  .cal-wd.sun{color:var(--red)}
+  .cal-wd.sat{color:var(--sage)}
+  .cal-cell{
+    position:relative;appearance:none;-webkit-appearance:none;min-width:0;
+    aspect-ratio:1/1.06;padding:5px 1px 3px;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;
+    font:inherit;color:var(--ink);cursor:pointer;
+    background:transparent;border:1px solid transparent;border-radius:11px;
+    transition:background .12s,border-color .12s;
+  }
+  .cal-cell .d{font-size:12.5px;font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums}
+  .cal-cell.sun .d{color:var(--red)}
+  .cal-cell.sat .d{color:var(--sage)}
+  .cal-cell.out{opacity:.32}
+  .cal-cell.range{background:var(--sage-soft)}
+  .cal-cell.today{box-shadow:inset 0 0 0 1.5px rgba(190,67,38,.4)}
+  .cal-cell.today .d{font-weight:800}
+  .cal-cell[aria-pressed="true"]{background:var(--red-soft);border-color:var(--red)}
+  .cal-cell[aria-pressed="true"] .d{color:var(--red);font-weight:800}
+  .cal-cell.range[aria-pressed="true"]{background:var(--red-soft)}
+  .cal-dots{display:flex;gap:2.5px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:6px}
+  .cal-dots i{width:5px;height:5px;border-radius:50%;display:block;flex:0 0 5px}
+  .cal-dots i.sub{background:var(--red)}
+  .cal-dots i.fixed{background:var(--gold)}
+  .cal-dots i.event{background:var(--sage)}
+  .cal-dots i.more{
+    width:auto;height:auto;flex:0 0 auto;border-radius:0;font-style:normal;
+    font-size:8px;line-height:1;color:var(--muted);font-weight:700;
+  }
+  .cal-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:11px;font-size:10.5px;color:var(--muted)}
+  .cal-legend span{display:inline-flex;align-items:center;gap:4px}
+  .cal-legend i{width:5px;height:5px;border-radius:50%;display:block}
+  .cal-detail{margin-top:13px;padding-top:12px;border-top:1px dashed var(--line)}
+  .cd-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
+  .cd-date{font-family:var(--title);font-size:16.5px;letter-spacing:-.01em}
+  .cd-date small{font-family:var(--body);font-size:11.5px;font-weight:600;color:var(--muted);margin-left:5px}
+  .cd-count{font-size:11px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cd-sec{margin-top:11px}
+  .cd-sec:first-child{margin-top:0}
+  .cd-lab{
+    display:flex;align-items:center;gap:5px;margin:0 0 3px;
+    font-size:10.5px;font-weight:700;letter-spacing:.09em;color:var(--muted);text-transform:uppercase;
+  }
+  .cd-lab i{width:5px;height:5px;border-radius:50%;display:block;flex:0 0 5px}
+  .cd-lab em{margin-left:auto;font-style:normal;letter-spacing:0;text-transform:none;font-weight:600;font-variant-numeric:tabular-nums}
+  .cal-row{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-bottom:1px dashed var(--line-soft);min-width:0}
+  .cal-row:last-child{border-bottom:0}
+  .cal-row .nm{flex:1 1 auto;min-width:0}
+  .cal-row .nm b{display:block;font-size:13.5px;font-weight:600;overflow-wrap:anywhere;line-height:1.35}
+  .cal-row .nm span{display:block;font-size:11px;color:var(--muted);overflow-wrap:anywhere;margin-top:1px}
+  .cal-row .amt{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:1px}
+  .cal-row .amt.none{color:var(--muted);font-weight:600}
+  .cal-row.done .nm b{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
+  .cal-row.done .amt{color:var(--sage)}
+  .cal-row .badge{padding:3px 8px;font-size:10.5px;margin-top:1px}
+  .cal-form{display:flex;gap:6px;margin-top:10px;min-width:0}
+  .cal-in{
+    flex:1 1 auto;min-width:0;font:inherit;font-size:16px;color:var(--ink);
+    background:var(--paper-2);border:1px solid var(--line);border-radius:11px;padding:9px 11px;outline:none;
+  }
+  .cal-in::placeholder{color:var(--muted)}
+  .cal-in:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+  .addbtn{
+    flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:700;color:#fff;background:var(--red);
+    border:1px solid var(--red);border-radius:11px;padding:0 13px;cursor:pointer;min-height:42px;
+  }
+  .addbtn:active{transform:translateY(1px)}
+  .sub-form{display:grid;grid-template-columns:minmax(0,1fr) 62px 88px;gap:5px;margin-top:6px;min-width:0}
+  .sub-form .cal-in{padding:8px 9px}
+  .sub-form .addbtn{grid-column:1/-1;min-height:38px}
+  .sub-form[hidden]{display:none}
   /* ---------- footer ---------- */
   .foot{padding:4px 6px 0;color:var(--muted);font-size:11px;line-height:1.7;text-align:center}
   .foot a{color:inherit}
@@ -333,6 +435,7 @@
       <a class="chip" href="#eventCard"><span class="cd gold" aria-hidden="true"></span>응모 <b id="chipEventN">0</b>건 대기</a>
       <a class="chip" href="#timerCard"><span class="cd sage" aria-hidden="true"></span>집중 <b id="chipTimerT">25:00</b></a>
       <a class="chip" href="#noteCard"><span class="cd ink" aria-hidden="true"></span>메모 <b id="chipNoteN">0</b>개</a>
+      <a class="chip" href="#calCard"><span class="cd red" id="chipSubDot" aria-hidden="true"></span>다음 지출 <b id="chipSubNext">—</b></a>
     </nav>
 
     <!-- ===== SUMMARY ===== -->
@@ -365,6 +468,62 @@
         </span>
         <span class="big" id="ddExam">D-101</span>
         <span class="sub">국가직 2027-03-27 · 원서 1/25</span>
+      </div>
+    </section>
+
+    <!-- ===== CALENDAR ===== -->
+    <section class="card" id="calCard" aria-label="월간 달력과 매달 구독 지출일">
+      <div class="cal-top">
+        <div class="cal-title">
+          <span class="mark" aria-hidden="true"></span>
+          <div class="cal-month" id="calMonth">2026년 12월<em>구독 지출일</em></div>
+        </div>
+        <div class="cal-nav">
+          <button class="navbtn" id="calPrev" type="button" aria-label="이전 달">&#8249;</button>
+          <button class="navbtn wide" id="calToday" type="button">오늘</button>
+          <button class="navbtn" id="calNext" type="button" aria-label="다음 달">&#8250;</button>
+        </div>
+      </div>
+
+      <div class="cal-sum">
+        <div class="sum-row">
+          <span class="k">구독<em>매달</em></span>
+          <span class="v" id="calSumSub">50,990원</span>
+          <span class="p" id="calSumSubP">8건 중 0건 확인</span>
+        </div>
+        <div class="sum-row gold">
+          <span class="k">고정지출<em>매달</em></span>
+          <span class="v" id="calSumFix">233,335원</span>
+          <span class="p" id="calSumFixP">5건</span>
+        </div>
+        <div class="sum-total"><span id="calSumTotalK">12월에 나가는 돈</span><b id="calSumTotal">284,325원</b></div>
+      </div>
+
+      <div class="cal-grid" id="calGrid" role="grid" aria-label="월간 달력"></div>
+
+      <div class="cal-legend" aria-hidden="true">
+        <span><i style="background:var(--red)"></i>구독 결제</span>
+        <span><i style="background:var(--sage)"></i>일정</span>
+        <span><i style="background:var(--gold)"></i>고정비</span>
+      </div>
+
+      <div class="cal-detail">
+        <div class="cd-head">
+          <div class="cd-date" id="calDate">12월 17일<small>목요일</small></div>
+          <span class="cd-count" id="calCount"></span>
+        </div>
+        <div id="calDetailBody"></div>
+        <form class="cal-form" id="calEventForm" autocomplete="off">
+          <input class="cal-in" id="calEventText" type="text" maxlength="80" placeholder="이 날 일정 한 줄 추가" aria-label="이 날 일정">
+          <button class="addbtn" type="submit">추가</button>
+        </form>
+        <button class="ghost" id="subAddToggle" type="button">＋ 정기 구독 추가</button>
+        <form class="sub-form" id="subForm" autocomplete="off" hidden>
+          <input class="cal-in" id="subName" type="text" maxlength="30" placeholder="서비스 이름" aria-label="서비스 이름">
+          <input class="cal-in" id="subDay" type="number" min="1" max="31" inputmode="numeric" placeholder="며칠" aria-label="매월 결제일">
+          <input class="cal-in" id="subAmt" type="number" min="0" step="100" inputmode="numeric" placeholder="금액" aria-label="한 달 금액">
+          <button class="addbtn" type="submit">매달 이 날에 추가</button>
+        </form>
       </div>
     </section>
 
@@ -1162,6 +1321,607 @@
   }
   if (window.addEventListener) window.addEventListener("focus", tickTimer);
 
+  /* ---------- calendar & monthly subscription days ---------- */
+  var SUB_BASE = [
+    {id:"curly",   name:"컬리멤버스",           short:"컬리",     day:5,  amount:100,   pay:"네이버페이 자동결제",        note:"행사가", since:"2026-11-05"},
+    {id:"netflix", name:"넷플릭스",             short:"넷플릭스", day:6,  amount:16500, pay:"",                            note:"", since:""},
+    {id:"naver",   name:"네이버 멤버십",         short:"네이버",   day:14, amount:4900,  pay:"",                            note:"구 네이버플러스", since:"2026-10-13"},
+    {id:"icloud",  name:"아이클라우드 50GB",     short:"아이클라우드", day:14, amount:4400, pay:"",                        note:"", since:""},
+    {id:"disney",  name:"디즈니플러스",          short:"디즈니",   day:17, amount:7000,  pay:"",                            note:"2026-12-17 시작", since:"2026-12-17"},
+    {id:"tving",   name:"티빙",                 short:"티빙",     day:23, amount:6300,  pay:"",                            note:"", since:""},
+    {id:"coupang", name:"쿠팡 와우 멤버십",      short:"쿠팡",     day:27, amount:7890,  pay:"쿠페이(카카오뱅크 계좌)",     note:"", since:"2026-09-27"},
+    {id:"kakao",   name:"카카오 이모티콘 플러스", short:"카카오",   day:27, amount:3900,  pay:"카카오페이(신한 5428-79**)",  note:"", since:"2026-09-27"}
+  ];
+
+  var FIX_BASE = [
+    {id:"kpass",  name:"교통비 (k패스)",  day:3,  amount:25000,  note:"k패스 충전"},
+    {id:"insur",  name:"보험비",          day:10, amount:134675, note:""},
+    {id:"iptv",   name:"인터넷 · TV",      day:11, amount:48170,  note:"KT 명세서 매월 11일 전후"},
+    {id:"phone",  name:"통신비",          day:20, amount:7700,   note:""},
+    {id:"health", name:"건강보험료",      day:0,  last:true, amount:17790, note:"매월 말일"}
+  ];
+
+  var EVENT_BASE = [
+    {id:"rice",   start:"2026-12-17", text:"2026 쌀력고사 발표",             note:"한국쌀산업연합회 · 개별 발송"},
+    {id:"seocho", start:"2026-12-21", text:"서초구 통계 퀴즈 발표",          note:"당첨자 문자 안내"},
+    {id:"folkl",  start:"2026-12-22", text:"국립민속박물관 토크쇼 발표",     note:"유튜브 댓글 인증 · 투썸 1만 원권"},
+    {id:"kisdi",  start:"2026-12-23", text:"방송통계포털 12월 OX 발표",      note:"커피/치킨/상품권"},
+    {id:"gg3",    start:"2026-12-30", text:"경기도 뉴스레터 3주차 발표",     note:"나의 경기도 핫"},
+    {id:"gg4",    start:"2026-12-30", text:"경기도 뉴스레터 4주차 발표",     note:"네이버페이 5천 원"},
+    {id:"nps",    start:"2026-12-31", text:"국민연금 웹진 206호 발표",       note:"17:00 발표"},
+    {id:"nhatrang", start:"2026-12-31", end:"2027-01-04", text:"나트랑 여행",  note:"인천 12/31 21:55 출발 · 나트랑 1/4 01:55 → 인천 08:50"},
+    {id:"booking", start:"2026-12-18", text:"나트랑 숙소 · 투어 예약",        note:"아직 미예약 · 호핑투어·몽키아일랜드"},
+    {id:"gongmu", start:"2027-01-25", end:"2027-01-29", text:"국가직 9급 원서접수", note:"gongmuwon.gosi.kr · 09:00~18:00"},
+    {id:"ggapply", start:"2027-03-22", end:"2027-03-26", text:"경기도 지방직 원서접수", note:"09:00~18:00"},
+    {id:"gongexam", start:"2027-03-27", text:"국가직 9급 필기",              note:"사서직 4과목"},
+    {id:"ggexam", start:"2027-06-19", text:"경기도 지방직 필기",            note:"사서직"}
+  ];
+
+  var CAL_SUB_PREFIX = "cal_sub_";
+  var CAL_EV_PREFIX = "cal_ev_";
+  var CAL_PAY_PREFIX = "cal_pay_";
+  var WD = ["일", "월", "화", "수", "목", "금", "토"];
+
+  var calGrid = document.getElementById("calGrid");
+  var calMonthEl = document.getElementById("calMonth");
+  var calSumSub = document.getElementById("calSumSub");
+  var calSumSubP = document.getElementById("calSumSubP");
+  var calSumFix = document.getElementById("calSumFix");
+  var calSumFixP = document.getElementById("calSumFixP");
+  var calSumTotalK = document.getElementById("calSumTotalK");
+  var calSumTotal = document.getElementById("calSumTotal");
+  var calDateEl = document.getElementById("calDate");
+  var calCountEl = document.getElementById("calCount");
+  var calDetailBody = document.getElementById("calDetailBody");
+  var calEventForm = document.getElementById("calEventForm");
+  var calEventText = document.getElementById("calEventText");
+  var subAddToggle = document.getElementById("subAddToggle");
+  var subForm = document.getElementById("subForm");
+  var subName = document.getElementById("subName");
+  var subDay = document.getElementById("subDay");
+  var subAmt = document.getElementById("subAmt");
+  var chipSubNext = document.getElementById("chipSubNext");
+  var chipSubDot = document.getElementById("chipSubDot");
+
+  var calView = {y: new Date().getFullYear(), m0: new Date().getMonth()};
+  var calSel = "";
+  var calArmed = "";
+  var calReveal = false;
+
+  function ymdStr(y, m0, d){ return y + "-" + pad2(m0 + 1) + "-" + pad2(d); }
+  function ymStr(y, m0){ return y + "-" + pad2(m0 + 1); }
+  function todayYmd(){ var n = new Date(); return ymdStr(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function money(n){
+    return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function daysInMonth(y, m0){ return new Date(y, m0 + 1, 0).getDate(); }
+  function dayOf(entry, y, m0){
+    var last = daysInMonth(y, m0);
+    if (entry.last) return last;
+    return Math.min(entry.day, last);
+  }
+  function clone(o){ var c = {}; for (var k in o){ if (o.hasOwnProperty(k)) c[k] = o[k]; } return c; }
+
+  /* user data: one key per thing they add */
+  function readUserSubs(){
+    var out = [];
+    store.keys().forEach(function(k){
+      if (k.indexOf(CAL_SUB_PREFIX) !== 0) return;
+      var o = null;
+      try { o = JSON.parse(store.get(k)); } catch (e) { o = null; }
+      if (!o || typeof o !== "object") return;
+      var name = String(o.name == null ? "" : o.name).replace(/\s+/g, " ").trim();
+      var day = Number(o.day);
+      if (!name || !(day >= 1 && day <= 31)) return;
+      out.push({
+        id: k.slice(CAL_SUB_PREFIX.length), key: k, base: false,
+        name: name, short: name, day: day,
+        amount: Number(o.amount) || 0,
+        pay: o.pay ? String(o.pay) : "", note: o.note ? String(o.note) : "",
+        since: "", user: true
+      });
+    });
+    return out;
+  }
+  function readUserEvents(){
+    var out = [];
+    store.keys().forEach(function(k){
+      if (k.indexOf(CAL_EV_PREFIX) !== 0) return;
+      var o = null;
+      try { o = JSON.parse(store.get(k)); } catch (e) { o = null; }
+      if (!o || typeof o !== "object") return;
+      var date = String(o.date || "");
+      var text = String(o.text == null ? "" : o.text).replace(/\s+/g, " ").trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !text) return;
+      out.push({id: k.slice(CAL_EV_PREFIX.length), key: k, base: false,
+        start: date, end: "", text: text, note: o.note ? String(o.note) : "",
+        done: !!o.done, created: Number(o.created) || 0, user: true});
+    });
+    out.sort(function(a, b){ return a.created - b.created; });
+    return out;
+  }
+  function allSubs(){ return SUB_BASE.map(clone).concat(readUserSubs()); }
+  function allFix(){ return FIX_BASE.map(clone); }
+  function allEvents(){
+    return EVENT_BASE.map(function(e){ var c = clone(e); c.base = true; c.done = false; return c; }).concat(readUserEvents());
+  }
+
+  function payKey(kind, ym, id){ return CAL_PAY_PREFIX + kind + "_" + ym + "_" + id; }
+  function isPaid(kind, ym, id){ return store.get(payKey(kind, ym, id)) === "1"; }
+  function setPaid(kind, ym, id, on){
+    if (on) store.set(payKey(kind, ym, id), "1");
+    else store.remove(payKey(kind, ym, id));
+  }
+
+  function subOnDate(s, y, m0, d){
+    if (d !== dayOf(s, y, m0)) return false;
+    if (s.since && ymdStr(y, m0, d) < s.since) return false;
+    return true;
+  }
+  function fixOnDate(f, y, m0, d){ return d === dayOf(f, y, m0); }
+  function eventOnDate(ev, ds){
+    if (ev.end) return ds >= ev.start && ds <= ev.end;
+    return ds === ev.start;
+  }
+  function relLabel(dstr){
+    var d = dayDiff(dstr);
+    if (d === null) return "";
+    if (d === 0) return "오늘";
+    if (d === 1) return "내일";
+    if (d > 1) return "D-" + d;
+    return Math.abs(d) + "일 전";
+  }
+  function rangeLabel(ev){
+    var t = todayYmd();
+    if (t < ev.start) return relLabel(ev.start);
+    if (t > ev.end) return "끝났음";
+    var a = new Date(ev.start + "T00:00:00");
+    var b = new Date(t + "T00:00:00");
+    return (Math.round((b - a) / 86400000) + 1) + "일차";
+  }
+  function shortDate(dstr){ return Number(dstr.slice(5, 7)) + "/" + Number(dstr.slice(8, 10)); }
+
+  /* ---------- calendar view state ---------- */
+  function loadCalView(){
+    var n = new Date();
+    calView = {y: n.getFullYear(), m0: n.getMonth()};
+    var raw = sess.get("cal_view") || "";
+    var mm = /^(\d{4})-(\d{2})$/.exec(raw);
+    if (mm){
+      var y = Number(mm[1]), m0 = Number(mm[2]) - 1;
+      if (y >= 2025 && y <= 2032 && m0 >= 0 && m0 <= 11) calView = {y: y, m0: m0};
+    }
+    var t = todayYmd();
+    calSel = t.slice(0, 7) === ymStr(calView.y, calView.m0) ? t : ymdStr(calView.y, calView.m0, 1);
+  }
+  function saveCalView(){ sess.set("cal_view", ymStr(calView.y, calView.m0)); }
+  function shiftMonth(k){
+    var y = calView.y, m0 = calView.m0 + k;
+    while (m0 < 0){ m0 += 12; y--; }
+    while (m0 > 11){ m0 -= 12; y++; }
+    calView = {y: y, m0: m0};
+    saveCalView();
+    var t = todayYmd();
+    calSel = t.slice(0, 7) === ymStr(y, m0) ? t : ymdStr(y, m0, 1);
+    renderCal();
+  }
+
+  /* ---------- calendar render ---------- */
+  function cdLab(text, color, extra){
+    var p = document.createElement("p");
+    p.className = "cd-lab";
+    var i = document.createElement("i");
+    i.style.background = color;
+    p.appendChild(i);
+    p.appendChild(document.createTextNode(text));
+    if (extra){
+      var em = document.createElement("em");
+      em.textContent = extra;
+      p.appendChild(em);
+    }
+    return p;
+  }
+  function makeArmDel(label, key, after){
+    var del = document.createElement("button");
+    del.type = "button";
+    del.className = "del" + (calArmed === key ? " arm" : "");
+    del.textContent = calArmed === key ? "삭제?" : "✕";
+    del.setAttribute("aria-label", "삭제: " + label);
+    del.addEventListener("click", function(){
+      if (calArmed === key){
+        calArmed = "";
+        store.remove(key);
+        after();
+      } else {
+        calArmed = key;
+        after();
+        window.setTimeout(function(){
+          if (calArmed === key){ calArmed = ""; after(); }
+        }, 2600);
+      }
+    });
+    return del;
+  }
+  function makeCalCheck(isOn, label, onTap){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "check";
+    b.setAttribute("aria-pressed", isOn ? "true" : "false");
+    b.setAttribute("aria-label", label);
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+    b.addEventListener("click", onTap);
+    return b;
+  }
+
+  function payRow(opts){
+    var row = document.createElement("div");
+    row.className = "cal-row" + (opts.done ? " done" : "");
+    if (opts.check) row.appendChild(opts.check);
+    var nm = document.createElement("div");
+    nm.className = "nm";
+    var b = document.createElement("b");
+    b.textContent = opts.name;
+    nm.appendChild(b);
+    var meta = opts.meta;
+    if (meta){
+      var sp = document.createElement("span");
+      sp.textContent = meta;
+      nm.appendChild(sp);
+    }
+    row.appendChild(nm);
+    if (opts.amount != null && opts.amount !== ""){
+      var amt = document.createElement("span");
+      amt.className = "amt" + (opts.amountNone ? " none" : "");
+      amt.textContent = opts.amount;
+      row.appendChild(amt);
+    }
+    if (opts.del) row.appendChild(opts.del);
+    return row;
+  }
+
+  function renderCalDetail(){
+    var ds = calSel || todayYmd();
+    var p = ds.split("-");
+    var y = Number(p[0]), m0 = Number(p[1]) - 1, d = Number(p[2]);
+    var ym = ymStr(y, m0);
+    var wd = WD[new Date(y, m0, d).getDay()];
+
+    calDateEl.textContent = "";
+    calDateEl.appendChild(document.createTextNode((m0 + 1) + "월 " + d + "일"));
+    var sm = document.createElement("small");
+    sm.textContent = wd + "요일" + (ds === todayYmd() ? " · 오늘" : "");
+    calDateEl.appendChild(sm);
+
+    calDetailBody.textContent = "";
+
+    var subs = allSubs().filter(function(s){ return subOnDate(s, y, m0, d); });
+    var fixes = allFix().filter(function(f){ return fixOnDate(f, y, m0, d); });
+    var evs = allEvents().filter(function(e){ return eventOnDate(e, ds); });
+
+    var subSum = 0;
+    subs.forEach(function(s){ subSum += s.amount; });
+    var fixSum = 0;
+    fixes.forEach(function(f){ fixSum += f.amount; });
+    var bits = [];
+    if (subs.length) bits.push("구독 " + subs.length);
+    if (fixes.length) bits.push("고정 " + fixes.length);
+    if (evs.length) bits.push("일정 " + evs.length);
+    calCountEl.textContent = bits.length ? bits.join(" · ") : "비어 있음";
+
+    if (subs.length){
+      var sec1 = document.createElement("div");
+      sec1.className = "cd-sec";
+      sec1.appendChild(cdLab("구독 결제", "var(--red)", money(subSum) + "원"));
+      subs.forEach(function(s){
+        var paid = isPaid("sub", ym, s.id);
+        var meta = [s.pay, s.note].filter(Boolean).join(" · ");
+        sec1.appendChild(payRow({
+          name: s.name,
+          meta: meta,
+          amount: money(s.amount) + "원",
+          done: paid,
+          check: makeCalCheck(paid, (paid ? "결제 확인 취소: " : "결제 확인: ") + s.name, function(){
+            setPaid("sub", ym, s.id, !isPaid("sub", ym, s.id));
+            renderCal();
+          }),
+          del: s.user ? makeArmDel(s.name, s.key, renderCal) : null
+        }));
+      });
+      calDetailBody.appendChild(sec1);
+    }
+
+    if (fixes.length){
+      var sec2 = document.createElement("div");
+      sec2.className = "cd-sec";
+      sec2.appendChild(cdLab("고정지출", "var(--gold)", money(fixSum) + "원"));
+      fixes.forEach(function(f){
+        var paid = isPaid("fix", ym, f.id);
+        sec2.appendChild(payRow({
+          name: f.name,
+          meta: f.note,
+          amount: money(f.amount) + "원",
+          done: paid,
+          check: makeCalCheck(paid, (paid ? "납부 확인 취소: " : "납부 확인: ") + f.name, function(){
+            setPaid("fix", ym, f.id, !isPaid("fix", ym, f.id));
+            renderCal();
+          })
+        }));
+      });
+      calDetailBody.appendChild(sec2);
+    }
+
+    if (evs.length){
+      var sec3 = document.createElement("div");
+      sec3.className = "cd-sec";
+      sec3.appendChild(cdLab("일정", "var(--sage)"));
+      evs.forEach(function(ev){
+        var label = ev.end ? rangeLabel(ev) : relLabel(ev.start);
+        var tone = ev.end
+          ? (ev.end < todayYmd() ? "calm" : (ev.start <= todayYmd() ? "hot" : ddayTone(ev.start)))
+          : ddayTone(ev.start);
+        var metaBits = [];
+        if (ev.end) metaBits.push(shortDate(ev.start) + " ~ " + shortDate(ev.end));
+        if (ev.note) metaBits.push(ev.note);
+        var badge = document.createElement("span");
+        badge.className = "badge " + tone;
+        badge.textContent = label;
+
+        var row = document.createElement("div");
+        row.className = "cal-row" + (ev.user && ev.done ? " done" : "");
+        if (ev.user){
+          row.appendChild(makeCalCheck(!!ev.done, (ev.done ? "완료 취소: " : "완료: ") + ev.text, function(){
+            var raw = store.get(ev.key);
+            var o = null;
+            try { o = JSON.parse(raw); } catch (e) { o = null; }
+            if (!o || typeof o !== "object") return;
+            o.done = !o.done;
+            store.set(ev.key, JSON.stringify(o));
+            renderCal();
+          }));
+        } else {
+          var sb = document.createElement("span");
+          sb.className = "badge " + tone;
+          sb.textContent = label;
+          sb.style.marginRight = "2px";
+          row.appendChild(sb);
+        }
+        var nm = document.createElement("div");
+        nm.className = "nm";
+        var b = document.createElement("b");
+        b.textContent = ev.text;
+        nm.appendChild(b);
+        if (metaBits.length){
+          var sp = document.createElement("span");
+          sp.textContent = metaBits.join(" · ");
+          nm.appendChild(sp);
+        }
+        row.appendChild(nm);
+        if (ev.user){
+          row.appendChild(badge);
+          row.appendChild(makeArmDel(ev.text, ev.key, renderCal));
+        }
+        sec3.appendChild(row);
+      });
+      calDetailBody.appendChild(sec3);
+    }
+
+    if (!subs.length && !fixes.length && !evs.length){
+      var e = document.createElement("p");
+      e.className = "empty";
+      e.textContent = "이 날은 정기 결제도 일정도 없어요. 아래에 한 줄 적어 두면 달력에 표시돼요.";
+      calDetailBody.appendChild(e);
+    }
+
+    if (calReveal){
+      calReveal = false;
+      try {
+        if (calDetailBody.scrollIntoView) calDetailBody.scrollIntoView({block: "nearest", behavior: "smooth"});
+      } catch (e) {}
+    }
+  }
+
+  function renderCal(){
+    var y = calView.y, m0 = calView.m0;
+    var tYmd = todayYmd();
+    var subs = allSubs();
+    var fixes = allFix();
+    var evs = allEvents();
+
+    calMonthEl.textContent = "";
+    calMonthEl.appendChild(document.createTextNode(y + "년 " + (m0 + 1) + "월"));
+    var em = document.createElement("em");
+    em.textContent = "구독 지출일";
+    calMonthEl.appendChild(em);
+
+    /* monthly totals */
+    var ym = ymStr(y, m0);
+    var last = ymdStr(y, m0, daysInMonth(y, m0));
+    var monthSubs = subs.filter(function(s){ return !s.since || s.since <= last; });
+    var subTotal = 0, subPaid = 0;
+    monthSubs.forEach(function(s){
+      subTotal += s.amount;
+      if (isPaid("sub", ym, s.id)) subPaid++;
+    });
+    var fixTotal = 0, fixPaid = 0;
+    fixes.forEach(function(f){
+      fixTotal += f.amount;
+      if (isPaid("fix", ym, f.id)) fixPaid++;
+    });
+    calSumSub.textContent = money(subTotal) + "원";
+    calSumSubP.textContent = monthSubs.length + "건 중 " + subPaid + "건 확인";
+    calSumFix.textContent = money(fixTotal) + "원";
+    calSumFixP.textContent = fixes.length + "건 중 " + fixPaid + "건 확인";
+    calSumTotalK.textContent = (m0 + 1) + "월에 나가는 돈";
+    calSumTotal.textContent = money(subTotal + fixTotal) + "원";
+
+    /* grid */
+    calGrid.textContent = "";
+    WD.forEach(function(w, i){
+      var h = document.createElement("div");
+      h.className = "cal-wd" + (i === 0 ? " sun" : (i === 6 ? " sat" : ""));
+      h.setAttribute("role", "columnheader");
+      h.textContent = w;
+      calGrid.appendChild(h);
+    });
+
+    var startPad = new Date(y, m0, 1).getDay();
+    var total = startPad + daysInMonth(y, m0);
+    var cellN = Math.ceil(total / 7) * 7;
+    if (cellN < 35) cellN = 35;
+
+    for (var i = 0; i < cellN; i++){
+      var dt = new Date(y, m0, 1 - startPad + i);
+      var cy = dt.getFullYear(), cm = dt.getMonth(), cd = dt.getDate();
+      var ds = ymdStr(cy, cm, cd);
+      var dow = dt.getDay();
+      var out = cm !== m0;
+
+      var cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "cal-cell" + (dow === 0 ? " sun" : (dow === 6 ? " sat" : "")) + (out ? " out" : "");
+      cell.setAttribute("role", "gridcell");
+      if (ds === tYmd) cell.classList.add("today");
+      if (ds === calSel) cell.setAttribute("aria-pressed", "true");
+
+      var dEl = document.createElement("span");
+      dEl.className = "d";
+      dEl.textContent = String(cd);
+      cell.appendChild(dEl);
+
+      var dots = [];
+      subs.forEach(function(s){ if (subOnDate(s, cy, cm, cd)) dots.push("sub"); });
+      fixes.forEach(function(f){ if (fixOnDate(f, cy, cm, cd)) dots.push("fixed"); });
+      var inRange = false;
+      evs.forEach(function(e){
+        if (!eventOnDate(e, ds)) return;
+        if (e.end){ inRange = true; if (e.start === ds) dots.push("event"); }
+        else { dots.push("event"); }
+      });
+      if (inRange) cell.classList.add("range");
+
+      if (dots.length){
+        var dw = document.createElement("span");
+        dw.className = "cal-dots";
+        dots.slice(0, 3).forEach(function(t){
+          var it = document.createElement("i");
+          it.className = t;
+          dw.appendChild(it);
+        });
+        if (dots.length > 3){
+          var mo2 = document.createElement("i");
+          mo2.className = "more";
+          mo2.textContent = "+" + (dots.length - 3);
+          dw.appendChild(mo2);
+        }
+        cell.appendChild(dw);
+      }
+
+      var aria = (cm + 1) + "월 " + cd + "일 " + WD[dow] + "요일";
+      if (dots.length) aria += " · 항목 " + dots.length + "개";
+      cell.setAttribute("aria-label", aria);
+
+      (function(dstr, oy, om){
+        cell.addEventListener("click", function(){
+          if (oy !== calView.y || om !== calView.m0){
+            calView = {y: oy, m0: om};
+            saveCalView();
+          }
+          calSel = dstr;
+          calArmed = "";
+          calReveal = true;
+          renderCal();
+        });
+      })(ds, cy, cm);
+
+      calGrid.appendChild(cell);
+    }
+
+    renderCalDetail();
+    renderSubChip();
+  }
+
+  /* ---------- next money-out chip ---------- */
+  function renderSubChip(){
+    if (!chipSubNext) return;
+    var base = new Date();
+    var hit = null;
+    for (var k = 0; k < 70 && !hit; k++){
+      var dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + k);
+      var y = dt.getFullYear(), m0 = dt.getMonth(), d = dt.getDate();
+      var found = [];
+      allSubs().forEach(function(s){ if (subOnDate(s, y, m0, d)) found.push({kind: "sub", item: s}); });
+      allFix().forEach(function(f){ if (fixOnDate(f, y, m0, d)) found.push({kind: "fix", item: f}); });
+      if (found.length) hit = {y: y, m0: m0, d: d, found: found, offset: k};
+    }
+    if (!hit){
+      chipSubNext.textContent = "—";
+      return;
+    }
+    var names = hit.found.map(function(f){ return f.item.short || f.item.name; }).join("·");
+    var label = (hit.m0 + 1) + "/" + hit.d;
+    chipSubNext.textContent = hit.offset === 0 ? "오늘 " + names : label + " " + names;
+    if (chipSubDot){
+      var anySub = false;
+      hit.found.forEach(function(f){ if (f.kind === "sub") anySub = true; });
+      chipSubDot.className = "cd " + (anySub ? "red" : "gold");
+    }
+  }
+
+  /* ---------- calendar wiring ---------- */
+  document.getElementById("calPrev").addEventListener("click", function(){ shiftMonth(-1); });
+  document.getElementById("calNext").addEventListener("click", function(){ shiftMonth(1); });
+  document.getElementById("calToday").addEventListener("click", function(){
+    var n = new Date();
+    calView = {y: n.getFullYear(), m0: n.getMonth()};
+    calSel = todayYmd();
+    saveCalView();
+    calArmed = "";
+    renderCal();
+  });
+
+  calEventForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var text = calEventText.value.replace(/\s+/g, " ").trim();
+    if (!text){ calEventText.focus(); return; }
+    var key = CAL_EV_PREFIX + Date.now().toString(36);
+    while (store.get(key) !== null) key += "x";
+    store.set(key, JSON.stringify({date: calSel || todayYmd(), text: text, done: false, created: Date.now()}));
+    calEventText.value = "";
+    renderCal();
+  });
+
+  subAddToggle.addEventListener("click", function(){
+    var open = subForm.hasAttribute("hidden");
+    if (open){
+      subForm.removeAttribute("hidden");
+      subAddToggle.textContent = "− 정기 구독 추가 닫기";
+      subName.focus();
+    } else {
+      subForm.setAttribute("hidden", "");
+      subAddToggle.textContent = "＋ 정기 구독 추가";
+    }
+  });
+
+  subForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = subName.value.replace(/\s+/g, " ").trim();
+    var day = parseInt(subDay.value, 10);
+    var amt = parseInt(subAmt.value, 10);
+    if (!name){ subName.focus(); return; }
+    if (!(day >= 1 && day <= 31)){ subDay.focus(); return; }
+    var key = CAL_SUB_PREFIX + Date.now().toString(36);
+    while (store.get(key) !== null) key += "x";
+    store.set(key, JSON.stringify({
+      name: name, day: day,
+      amount: isNaN(amt) ? 0 : amt,
+      created: Date.now()
+    }));
+    subForm.reset();
+    subForm.setAttribute("hidden", "");
+    subAddToggle.textContent = "＋ 정기 구독 추가";
+    renderCal();
+  });
+
   /* ---------- boot ---------- */
   try {
     seedOnce();
@@ -1180,6 +1940,10 @@
     initTimer();
     updateSummaryChips();
   } catch (err2) {}
+  try {
+    loadCalView();
+    renderCal();
+  } catch (err3) {}
 })();
 </script>
 </body>
